@@ -4,8 +4,6 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
-
-
 ctk.set_appearance_mode("light")        
 ctk.set_default_color_theme("blue")
 
