@@ -62,13 +62,17 @@ class Aplicativo(ctk.CTk):
         self.botao_linear = ctk.CTkButton(
             self.barra_lateral,
             text="Linear",
-            command=self.ir_para_linear)
+            command=self.ir_para_linear,
+            fg_color = "#AB0000",
+            hover_color = "#F20000")
         self.botao_linear.pack(pady=10, padx=20, fill="x")
 
         self.botao_planar = ctk.CTkButton(
             self.barra_lateral,
             text="Planar",
-            command=self.ir_para_planar)
+            command=self.ir_para_planar,
+            fg_color = "#AB0000",
+            hover_color = "#F20000")
         self.botao_planar.pack(pady=10, padx=20, fill="x")
 
         self.switch_light = ctk.CTkSwitch(
@@ -117,7 +121,8 @@ class Aplicativo(ctk.CTk):
             command=self.acao_do_botao_linear,       
             width=200,                        # Largura
             height=40,                         # Altura
-            fg_color="#AB0000"
+            fg_color = "#AB0000",
+            hover_color = "#F20000"
         )
         self.meu_botao.pack(pady=15)
 
@@ -204,19 +209,20 @@ class Aplicativo(ctk.CTk):
             command=self.acao_do_botao_planar,
             width=200,                        # Largura
             height=40,                        # Altura
-            fg_color="#AB0000"
+            fg_color="#AB0000",
+            hover_color = "#F20000"
         )
         self.meu_botao.pack(pady=15)
 
     # ─── FUNCIONALIDADES ─────────────────────────────────────────────────
     def ir_para_linear(self):
         self.aba_linear.tkraise()  # Traz o frame Linear para frente
-        self.botao_linear.configure(fg_color="#F20000")   # Destaca botão ativo
+        #self.botao_linear.configure(fg_color="#F20000")   # Destaca botão ativo
         self.botao_planar.configure(fg_color="#AB0000")   # Deixa inativo neutro
 
     def ir_para_planar(self):
         self.aba_planar.tkraise()  # Traz o frame Planar para frente
-        self.botao_planar.configure(fg_color="#F20000")   # Destaca botão ativo
+        #self.botao_planar.configure(fg_color="#F20000")   # Destaca botão ativo
         self.botao_linear.configure(fg_color="#AB0000")   # Deixa inativo neutro
 
     def mudar_modo_light(self):
@@ -234,6 +240,10 @@ class Aplicativo(ctk.CTk):
                 return
         except ValueError:
             print("Preencha os campos da Rede Linear corretamente.")
+            #label = ctk.CTkLabel(self, text="Preencha os campos da Rede Linear corretamente.",
+            # font=("Arial", 18),
+            # fg_color = "red")
+            #label.pack(pady=40)
             return
 
         # Mostra o gráfico na tela ao clicar
@@ -290,7 +300,7 @@ class Aplicativo(ctk.CTk):
         if not self.lbl_resultado_linear.winfo_ismapped():
             self.lbl_resultado_linear.pack(pady=(5, 15))
 
-        print("Botão Linear clicado!")
+        #print("Botão Linear clicado!")
     
     def acao_do_botao_planar(self):
         print("Botão Planar clicado!")
