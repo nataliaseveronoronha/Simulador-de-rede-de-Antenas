@@ -2,9 +2,7 @@ import customtkinter as ctk
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
-#from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
-#from matplotlib.figure import Figure
 from matplotlib.patches import Rectangle, Wedge
 from matplotlib.transforms import Affine2D
 
